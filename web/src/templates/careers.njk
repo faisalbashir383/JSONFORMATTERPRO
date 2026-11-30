@@ -1,12 +1,14 @@
 <!--@block:title-->Careers at JSON Formatters Pro - Join Our Team<!--@end:title-->
 <!--@block:meta_title-->Careers at JSON Formatters Pro - Developer Jobs & Opportunities<!--@end:meta_title-->
-<!--@block:meta_description-->Join the JSON Formatters Pro team! Explore exciting career opportunities in software
-development, engineering, and more. Remote-friendly positions available in Delhi, India.<!--@end:meta_description-->
+<!--@block:meta_description-->Open roles at JSON Formatters Pro, a small independent team building free, privacy-first
+developer tools. See current positions or send us your resume.<!--@end:meta_description-->
 <!--@block:meta_keywords-->json formatters pro careers, developer jobs, software engineer jobs delhi, tech jobs india,
 remote developer jobs, frontend developer jobs, backend developer jobs, full stack developer jobs, json tools team,
 programming jobs, coding jobs, web developer careers, api developer jobs, software development careers, engineering jobs
 delhi, technology careers india, startup jobs, developer opportunities, json formatter team hiring, open positions
 <!--@end:meta_keywords-->
+{# With no open roles the page has nothing to offer searchers, so keep it out of the index until jobs are posted. #}
+<!--@block:meta_robots-->{% if total_jobs %}index, follow{% else %}noindex, follow{% endif %}<!--@end:meta_robots-->
 <!--@block:canonical_url-->https://jsonformatterspro.com/careers/<!--@end:canonical_url-->
 <!--@block:extra_head-->
 <link rel="stylesheet" href="/static/css/homepage.css">
@@ -81,7 +83,7 @@ delhi, technology careers india, startup jobs, developer opportunities, json for
         <p>
             At JSON Formatters Pro, we're passionate about creating tools that make developers' lives easier.
             Our mission is to provide the most intuitive, powerful, and privacy-focused JSON tools available online.
-            Join a team of talented individuals who love building products that millions of developers use every day.
+            We're a small independent team, and we hire when a project needs more hands.
         </p>
 
         <div class="features-grid" style="margin-top: 2rem;">
