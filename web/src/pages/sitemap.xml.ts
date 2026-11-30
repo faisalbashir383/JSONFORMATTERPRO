@@ -22,8 +22,13 @@ const entry = ({ path, lastmod, changefreq, priority }: Entry) =>
 export async function GET() {
   // Django's list can name pages that were since removed or merged (e.g. /json-formatter/), so keep
   // only paths that are built here; the data-driven sections are built from Supabase.
-  const built = new Set([...routes.map((r) => r.path), '/blog/', '/tutorials/', '/careers/']);
-  const live = staticPaths.filter((path) => built.has(path));
+  // Noindex pages stay out too; /tutorials/ and /careers/ are listed only once they have content
+  // (both are noindex while empty).
+  const tutorials = hasData ? await tutorialDetailPages() : [];
+  const jobs = hasData ? await jobDetailPages() : [];
+  const pageByPath = new Map(routes.map((r) => [r.path, r.page]));
+  const built = new Set([...routes.map((r) => r.path), '/blog/', ...(tutorials.length ? ['/tutorials/'] : []), ...(jobs.length ? ['/careers/'] : [])]);
+  const live = staticPaths.filter((path) => built.has(path) && !(pageByPath.has(path) && isNoindex(pageByPath.get(path)!)));
   const entries: Entry[] = live.map((path) => ({ path, changefreq: 'weekly', priority: '0.8' }));
   const listed = new Set(live);
   for (const { path, page } of routes) {
@@ -36,10 +41,10 @@ export async function GET() {
     entries.push({ path: url, lastmod: context.post.updated_at, changefreq: 'weekly', priority: '0.9' });
   }
   if (hasData) {
-    for (const { url, context } of await tutorialDetailPages()) {
+    for (const { url, context } of tutorials) {
       entries.push({ path: url, lastmod: context.tutorial.updated_at, changefreq: 'weekly', priority: '0.9' });
     }
-    for (const { url, context } of await jobDetailPages()) {
+    for (const { url, context } of jobs) {
       entries.push({ path: url, lastmod: context.job.updated_at, changefreq: 'weekly', priority: '0.8' });
     }
   }
