@@ -132,6 +132,25 @@
 /careers/seo-specialist/                                                                   /careers/ 301
 /careers/technical-content-writer/                                                         /careers/ 301
 
+# 404s reported by Search Console in December 2026 (posts added after the database export above).
+/blog/how-json-schema-works/                                                               /json-schema-validator/ 301
+/blog/validate-json-against-schema/                                                        /json-schema-validator/ 301
+/blog/category/json-schema-validation/                                                     /json-schema-validator/ 301
+/blog/how-to-fix-json-syntax-errors-complete-troubleshooting-guide-2026/                   /blog/unexpected-token-in-json-at-position-0/ 301
+/blog/json-vs-xml-complete-comparison-guide-for-developers-2026/                           /blog/ 301
+/blog/how-to-format-json-the-complete-guide-for-developers-2026/                           / 301
+/blog/json-comments-are-not-allowed-rfc-8259-explained/                                    /json-fixer/ 301
+/blog/how-to-fix-json-trailing-comma-issues-rfc-8259-explained/                            /json-fixer/ 301
+/blog/convert-single-quotes-json-to-double-quotes/                                         /json-fixer/ 301
+/blog/swagger-viewer-docker/                                                               /swagger-viewer/ 301
+/blog/swagger-viewer-not-displaying/                                                       /swagger-viewer/ 301
+/blog/swagger-viewer-vscode/                                                               /swagger-viewer/ 301
+/blog/view-openapi-and-swagger-files-online/                                               /swagger-viewer/ 301
+/blog/install-poor-mans-tsql-formatter/                                                    /sql-formatter/ 301
+/blog/most-realistic-api-mocking-service/                                                  /mock-api/ 301
+/swagger-editor/                                                                           /swagger-editor-online/ 301
+/swagger-editor                                                                            /swagger-editor-online/ 301
+
 # Domain-age result pages (/domain-age/<domain>/) were rendered per domain by Django; until they're
 # rebuilt, send them to the checker.
 /domain-age/:domain/                                                                       /domain-age/ 301
