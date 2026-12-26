@@ -8,10 +8,6 @@
     "page": "about"
   },
   {
-    "path": "/age-calculator/",
-    "page": "age-calculator"
-  },
-  {
     "path": "/api-response-tester/",
     "page": "api-response-tester"
   },
@@ -20,36 +16,12 @@
     "page": "base64"
   },
   {
-    "path": "/bmi-calculator/",
-    "page": "bmi-calculator"
-  },
-  {
-    "path": "/calculator/",
-    "page": "calculator"
-  },
-  {
-    "path": "/calorie-calculator/",
-    "page": "calorie-calculator"
-  },
-  {
-    "path": "/car-payment-calculator/",
-    "page": "car-payment-calculator"
-  },
-  {
     "path": "/code-of-conduct/",
     "page": "code-of-conduct"
   },
   {
     "path": "/comma-separator/",
     "page": "comma-separator"
-  },
-  {
-    "path": "/compound-interest-calculator/",
-    "page": "compound-interest-calculator"
-  },
-  {
-    "path": "/concrete-calculator/",
-    "page": "concrete-calculator"
   },
   {
     "path": "/contact/",
@@ -68,28 +40,12 @@
     "page": "csv-to-json"
   },
   {
-    "path": "/currency-calculator/",
-    "page": "currency-calculator"
-  },
-  {
-    "path": "/date-calculator/",
-    "page": "date-calculator"
-  },
-  {
-    "path": "/discount-calculator/",
-    "page": "discount-calculator"
-  },
-  {
     "path": "/dns-lookup/",
     "page": "dns-lookup"
   },
   {
     "path": "/domain-age/",
     "page": "domain-age-checker"
-  },
-  {
-    "path": "/domain-expiry-checker/",
-    "page": "domain-expiry-checker"
   },
   {
     "path": "/dummy-json-api/",
@@ -102,14 +58,6 @@
   {
     "path": "/dummy-json/",
     "page": "dummy-json"
-  },
-  {
-    "path": "/gpa-calculator/",
-    "page": "gpa-calculator"
-  },
-  {
-    "path": "/graphing-calculator/",
-    "page": "graphing-calculator"
   },
   {
     "path": "/http-headers/",
@@ -184,10 +132,6 @@
     "page": "json-visualizer"
   },
   {
-    "path": "/loan-calculator/",
-    "page": "loan-calculator"
-  },
-  {
     "path": "/log-analyzer/",
     "page": "log-analyzer"
   },
@@ -208,10 +152,6 @@
     "page": "mock-api-generator"
   },
   {
-    "path": "/mortgage-calculator/",
-    "page": "mortgage-calculator"
-  },
-  {
     "path": "/openapi-builder/",
     "page": "openapi-builder"
   },
@@ -222,10 +162,6 @@
   {
     "path": "/password-generator/",
     "page": "password-generator"
-  },
-  {
-    "path": "/percentage-calculator/",
-    "page": "percentage-calculator"
   },
   {
     "path": "/privacy-policy/",
@@ -250,14 +186,6 @@
   {
     "path": "/resume-builder/",
     "page": "resume-builder"
-  },
-  {
-    "path": "/salary-calculator/",
-    "page": "salary-calculator"
-  },
-  {
-    "path": "/sip-calculator/",
-    "page": "sip-calculator"
   },
   {
     "path": "/sql-formatter/",
@@ -288,14 +216,6 @@
     "page": "terms"
   },
   {
-    "path": "/time-calculator/",
-    "page": "time-calculator"
-  },
-  {
-    "path": "/tip-calculator/",
-    "page": "tip-calculator"
-  },
-  {
     "path": "/tools-hub/",
     "page": "tools-hub"
   },
@@ -308,32 +228,12 @@
     "page": "typing-test"
   },
   {
-    "path": "/unit-converter/",
-    "page": "unit-converter"
-  },
-  {
     "path": "/url-encoder/",
     "page": "url-encoder"
   },
   {
     "path": "/webhook-tester/",
     "page": "apiutils__webhook-tester"
-  },
-  {
-    "path": "/whois-api/",
-    "page": "whois-api"
-  },
-  {
-    "path": "/whois-lookup/",
-    "page": "whois-lookup"
-  },
-  {
-    "path": "/xsd-complextype-to-json-schema/",
-    "page": "xsd-complextype-to-json-schema"
-  },
-  {
-    "path": "/xsd-to-json-schema-example/",
-    "page": "xsd-to-json-schema-example"
   },
   {
     "path": "/xsd-to-json-schema/",

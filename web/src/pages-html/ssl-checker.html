@@ -318,10 +318,6 @@ https ssl checker, ssl certificate verifier, ssl monitoring tool, ssl certificat
                         <div class="detail-value" id="commonName">-</div>
                     </div>
                     <div class="detail-item">
-                        <div class="detail-label">Organization</div>
-                        <div class="detail-value" id="organization">-</div>
-                    </div>
-                    <div class="detail-item">
                         <div class="detail-label">Issuer</div>
                         <div class="detail-value" id="issuer">-</div>
                     </div>
@@ -332,10 +328,6 @@ https ssl checker, ssl certificate verifier, ssl monitoring tool, ssl certificat
                     <div class="detail-item">
                         <div class="detail-label">Valid To</div>
                         <div class="detail-value" id="validTo">-</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Serial Number</div>
-                        <div class="detail-value" id="serialNumber">-</div>
                     </div>
                 </div>
                 <div class="san-list" id="sanList" style="display: none;">
@@ -363,7 +355,7 @@ https ssl checker, ssl certificate verifier, ssl monitoring tool, ssl certificat
     </p>
     <p>
         <strong>What this tool checks:</strong> Certificate validity, expiry date, issuer information,
-        common name, organization, and Subject Alternative Names (SANs).
+        common name and Subject Alternative Names (SANs).
     </p>
     <p>
         <strong>Why it matters:</strong> Expired or invalid certificates can prevent users from accessing your
@@ -377,5 +369,5 @@ https ssl checker, ssl certificate verifier, ssl monitoring tool, ssl certificat
 </div>
 <!--@end:content-->
 <!--@block:extra_js-->
-<script src="/static/js/ssl-checker.js"></script>
+<script src="/static/js/ssl-checker.js?v=2"></script>
 <!--@end:extra_js-->

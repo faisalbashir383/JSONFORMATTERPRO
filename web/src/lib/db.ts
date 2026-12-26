@@ -16,7 +16,7 @@ const DATA_FIXTURE = process.env.DATA_FIXTURE;
 export const hasData = Boolean((SUPABASE_URL && SUPABASE_ANON_KEY) || DATA_FIXTURE);
 
 if (!hasData) {
-  console.warn('[db] SUPABASE_URL/SUPABASE_ANON_KEY not set: blog, tutorials and careers pages are skipped.');
+  console.warn('[db] SUPABASE_URL/SUPABASE_ANON_KEY not set: Supabase blog posts are skipped.');
 }
 
 let fixture: Record<string, Row[]> | undefined;

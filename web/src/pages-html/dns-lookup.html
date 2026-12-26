@@ -28,7 +28,7 @@ View A, AAAA, MX, TXT, NS, and CNAME records instantly. No signup required.<!--@
     { "@type": "Question", "name": "What are A records?", "acceptedAnswer": { "@type": "Answer", "text": "A records map a domain name to an IPv4 address. They're the most common DNS record type and essential for website hosting." } },
     { "@type": "Question", "name": "What are MX records?", "acceptedAnswer": { "@type": "Answer", "text": "MX (Mail Exchange) records specify the mail servers responsible for receiving email for a domain. They include a priority value for backup servers." } },
     { "@type": "Question", "name": "What are TXT records used for?", "acceptedAnswer": { "@type": "Answer", "text": "TXT records store text data for various purposes including SPF (email authentication), DKIM signatures, domain verification, and custom configurations." } },
-    { "@type": "Question", "name": "How long does DNS propagation take?", "acceptedAnswer": { "@type": "Answer", "text": "DNS propagation typically takes 24-48 hours globally, though some records may update in minutes. TTL (Time To Live) values affect how quickly changes spread." } }
+    { "@type": "Question", "name": "How long does DNS propagation take?", "acceptedAnswer": { "@type": "Answer", "text": "Usually as long as the old record's TTL (Time To Live): often 5 minutes to an hour. Changing nameservers can take up to 48 hours, because the registry's own records are cached for longer." } }
   ]
 }
 </script>
@@ -414,9 +414,7 @@ View A, AAAA, MX, TXT, NS, and CNAME records instantly. No signup required.<!--@
     <details style="margin-bottom: 0.75rem;">
         <summary style="cursor: pointer; font-weight: 600; padding: 0.75rem 0;">How long does DNS propagation take?
         </summary>
-        <p style="padding: 0.5rem 0; color: var(--color-text-secondary);">DNS propagation typically takes 24-48 hours
-            globally, though some records may update in minutes. TTL (Time To Live) values affect how quickly changes
-            spread.</p>
+        <p style="padding: 0.5rem 0; color: var(--color-text-secondary);">Usually as long as the old record's TTL (Time To Live): often 5 minutes to an hour. Changing nameservers can take up to 48 hours, because the registry's own records are cached for longer.</p>
     </details>
 </div>
 <!--@end:content-->

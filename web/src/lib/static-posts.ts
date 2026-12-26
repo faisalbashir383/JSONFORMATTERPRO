@@ -11,6 +11,7 @@
 // updated_at: "2026-10-20T09:00:00+00:00"                   (optional, defaults to published_at)
 // author_name: "Faisal Ahmad"                                (optional)
 // author_profile_url: "https://github.com/..."               (optional)
+// draft: "true"                                              (optional, keeps it off the site)
 // ---
 // Markdown body...
 //
@@ -42,12 +43,13 @@ function parseFrontmatter(raw: string, file: string) {
 }
 
 export function staticPosts(): Row[] {
-  return Object.entries(files).map(([path, raw]) => {
+  return Object.entries(files).flatMap(([path, raw]) => {
     const slug = path.split('/').pop()!.replace(/\.md$/, '');
     const { data, body } = parseFrontmatter(raw, path);
+    if (data.draft === 'true') return [];
     const content = marked.parse(body, { async: false }) as string;
     const words = content.split(/\s+/).filter(Boolean).length;
-    return {
+    return [{
       id: `static:${slug}`,
       slug,
       title: data.title,
@@ -66,6 +68,6 @@ export function staticPosts(): Row[] {
       reading_time: Math.max(1, Math.floor(words / 200)),
       author_name: data.author_name || 'JSON Formatters Pro',
       author_profile_url: data.author_profile_url ?? '',
-    };
+    }];
   });
 }

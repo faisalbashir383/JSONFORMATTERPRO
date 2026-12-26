@@ -1,11 +1,13 @@
 ---
 // Every static tool page: one route per entry in data/routes.json, rendered from
-// pages-html/<page>.html inside layouts/base.html.
+// pages-html/<page>.html inside layouts/base.html, with content/guides/<page>.md below the tool.
 import layout from '../layouts/base.html?raw';
 import routes from '../data/routes.json';
-import { parseBlocks, renderPage, withSeoDefaults } from '../lib/blocks';
+import { parseBlocks, renderPage, withGuide, withSeoDefaults } from '../lib/blocks';
 
 const pages = import.meta.glob<string>('../pages-html/*.html', { query: '?raw', import: 'default', eager: true });
+
+const guides = import.meta.glob<string>('../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
 
 export function getStaticPaths() {
   return routes.map((r) => ({
@@ -15,6 +17,7 @@ export function getStaticPaths() {
 }
 
 const { page, path } = Astro.props;
-const html = renderPage(layout, withSeoDefaults(parseBlocks(pages[`../pages-html/${page}.html`]), path));
+const blocks = withGuide(parseBlocks(pages[`../pages-html/${page}.html`]), guides[`../content/guides/${page}.md`]);
+const html = renderPage(layout, withSeoDefaults(blocks, path));
 ---
 <Fragment set:html={html} />

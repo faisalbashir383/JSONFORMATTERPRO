@@ -412,7 +412,11 @@ qr code scanner, qr reader, scan qr code, instant qr code, quick qr generator, e
 
         // Generate QR code
         generateBtn.addEventListener('click', async () => {
-            const content = qrContent.value.trim();
+            let content = qrContent.value.trim();
+            const type = document.querySelector('.preset-btn.active').dataset.type;
+            // Without the prefix a phone treats the code as plain text, not an email or a call.
+            if (content && type === 'email' && !/^mailto:/i.test(content)) content = 'mailto:' + content;
+            if (content && type === 'phone' && !/^tel:/i.test(content)) content = 'tel:' + content.replace(/[\s()-]/g, '');
 
             if (!content) {
                 showError('Please enter some text or URL to generate a QR code.');
