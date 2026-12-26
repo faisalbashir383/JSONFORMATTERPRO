@@ -38,7 +38,7 @@
 }
 </script>
 <!--@end:structured_data-->
-<!--@block:main_attrs-->style="max-width: 1200px; margin: 0 auto;"<!--@end:main_attrs-->
+<!--@block:main_attrs--><!--@end:main_attrs-->
 <!--@block:extra_css-->
 <style>
     /* Modern Category Filter Styles */
@@ -351,7 +351,6 @@
                     {% else %}{{ post.author_name|py }}{% endif %}
                 </span>
                 <span class="article-meta-item">⏱️ {{ post.reading_time|py }} min</span>
-                <span class="article-meta-item">👁️ {{ post.views|default("0")|py }}</span>
             </div>
             <a href="/blog/{{ post.slug }}/" class="read-more-btn">
                 Read Article

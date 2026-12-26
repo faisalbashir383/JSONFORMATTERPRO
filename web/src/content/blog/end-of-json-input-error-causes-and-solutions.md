@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "Unexpected End of JSON Input: Causes and Fixes"
 category: "JSON Guides"
 excerpt: "This error means the parser ran out of text before the JSON was finished. Either the response was empty or it was cut off, and there's a quick way to tell which."
 meta_description: "Fix 'Unexpected end of JSON input'. Find out if your response was empty or cut off, then fix the cause in fetch, Express, serverless code or files."
 tags: "JSON, Debugging, JavaScript, APIs"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T16:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: add the cause you've met most often in your own projects. Delete this line before publishing. -->
 ```
 SyntaxError: Unexpected end of JSON input
 ```

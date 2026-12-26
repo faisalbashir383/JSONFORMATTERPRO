@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "How to Open a JSON File on Windows, Mac, Phone or Online"
 category: "JSON Guides"
 excerpt: "A JSON file is plain text, so you already have something that opens it. Here's the easiest way on each device, and how to turn it into a table you can read."
 meta_description: "Open a JSON file on Windows, Mac, iPhone, Android or in your browser, make it readable, handle very large files and get it into Excel."
 tags: "JSON, Beginners, Excel"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T10:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: add a line on what people usually send you JSON files for. Delete this line before publishing. -->
 Somebody sent you a file that ends in `.json`, or you downloaded your data from an app, and your computer doesn't know what to do with it. The good news is that it's only text. You don't need to buy or install anything.
 
 ## The quickest way

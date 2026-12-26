@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "Can You Put Comments in JSON? No, but Here's What to Do"
 category: "JSON Guides"
 excerpt: "JSON has no comments, and adding one breaks the file. These are the workarounds people use, which ones are safe, and which popular files already allow comments."
 meta_description: "JSON doesn't allow comments. Learn the safe alternatives: JSONC, JSON5, a _comment key or YAML, plus how to strip comments before parsing."
 tags: "JSON, Configuration, JavaScript"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T13:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: mention how you leave notes for yourself in config files. Delete this line before publishing. -->
 You want to leave a note in a config file, so you write this:
 
 ```
