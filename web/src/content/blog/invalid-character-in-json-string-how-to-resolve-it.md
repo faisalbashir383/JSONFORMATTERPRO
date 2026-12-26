@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "Invalid Character in JSON: How to Find It and Fix It"
 category: "JSON Guides"
 excerpt: "Your JSON looks perfect and the parser still says there's an invalid character. It's probably one you can't see, or a quote that isn't really a quote. Here's how to track it down."
 meta_description: "Fix invalid character errors in JSON strings: curly quotes, hidden spaces, line breaks, tabs and backslashes, with the exact error each one causes."
 tags: "JSON, Debugging, JavaScript, Python"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T17:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: add a sentence about a time this happened to you, and where the bad character came from. Delete this line before publishing. -->
 The error gives you a position, you go to that position, and there's nothing wrong there. The quotes are in place, the commas are right, and the parser still refuses to read it.
 
 When that happens, the character on your screen isn't the character in the file. It's either something invisible, or something that looks like ordinary punctuation and isn't. There are five usual suspects, and the wording of the error tells you which one you have.

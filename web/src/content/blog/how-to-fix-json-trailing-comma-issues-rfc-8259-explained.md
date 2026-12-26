@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "Trailing Commas in JSON: Why They Fail and How to Fix Them"
 category: "JSON Guides"
 excerpt: "JavaScript, Python and Go all let you leave a comma after the last item. JSON doesn't. Here's how to find the comma, remove it safely and stop your editor putting it back."
 meta_description: "Trailing commas are not allowed in JSON (RFC 8259). See the error each parser gives, how to remove them safely, and which tools do accept them."
 tags: "JSON, Debugging, JavaScript, Python"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T15:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: say which project or config file this bites you in most often. Delete this line before publishing. -->
 ```
 {
   "name": "Asha",

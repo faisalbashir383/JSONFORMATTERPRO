@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "Swagger UI Not Displaying? Work Through These Fixes"
 category: "API Guides"
 excerpt: "A blank page, a parser error or an endless Failed to fetch. Each one has its own causes, so start with what you see and go straight to the fix."
 meta_description: "Swagger UI blank or not loading? Fix failed to fetch, CORS, parser errors, missing endpoints and wrong paths behind a proxy, step by step."
 tags: "Swagger, OpenAPI, Debugging, APIs"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T12:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: mention the framework you use and which of these you've run into. Delete this line before publishing. -->
 "Swagger isn't working" can mean four different things. Find the one that matches your screen and skip the rest.
 
 ## First, open the spec by itself

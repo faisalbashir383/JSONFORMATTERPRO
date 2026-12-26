@@ -254,7 +254,6 @@
                 {{ post.author_name|py }}</a>{% else %}{{ post.author_name|py }}{% endif %}
             </span>
             <span>⏱️ {{ post.reading_time|py }} min read</span>
-            <span>👁️ {{ post.views|py }} views</span>
             <span>🏷️ {{ post.category.name|py }}</span>
         </div>
     </header>
@@ -371,7 +370,6 @@
             <div
                 style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.75rem; color: var(--color-text-secondary);">
                 <span>⏱️ {{ related.reading_time|py }} min</span>
-                <span>👁️ {{ related.views|py }} views</span>
             </div>
         </article>
         {% endfor %}

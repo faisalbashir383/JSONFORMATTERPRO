@@ -12,11 +12,9 @@
 # Old Django URLs that Google indexed. Each one goes to a page on the same topic. Old posts with
 # no equivalent here (AI, Python, DevOps...) are left to 404 on purpose: sending them to an unrelated
 # page counts as a misleading redirect. Add any further 404s that Search Console reports. www -> non-www is a Cloudflare Redirect Rule on the zone, not a file rule.
-/blog/json-trailing-comma-rfc-8259/ /blog/unexpected-token-in-json-at-position-0/ 301
+/blog/json-trailing-comma-rfc-8259/ /blog/how-to-fix-json-trailing-comma-issues-rfc-8259-explained/ 301
 /blog/missing-comma-or-bracket-in-json-how-to-debug/ /blog/unexpected-token-in-json-at-position-0/ 301
-/blog/end-of-json-input-error-causes-and-solutions/ /blog/unexpected-token-in-json-at-position-0/ 301
-/blog/invalid-character-in-json-string-how-to-resolve-it/ /blog/unexpected-token-in-json-at-position-0/ 301
-/blog/trailing-comma-in-json-why-it-breaks-your-data/ /blog/unexpected-token-in-json-at-position-0/ 301
+/blog/trailing-comma-in-json-why-it-breaks-your-data/ /blog/how-to-fix-json-trailing-comma-issues-rfc-8259-explained/ 301
 /blog/json-parse-error-what-it-means-and-how-to-fix-it/ /blog/unexpected-token-in-json-at-position-0/ 301
 /blog/10-best-json-formatter-online-tools-for-developers-in-2025/ / 301
 /blog/top-5-best-mock-api-tools-2026/ /mock-api/ 301
@@ -42,12 +40,7 @@
 /blog/category/json-schema-validation/ /json-schema-validator/ 301
 /blog/how-to-fix-json-syntax-errors-complete-troubleshooting-guide-2026/ /blog/unexpected-token-in-json-at-position-0/ 301
 /blog/how-to-format-json-the-complete-guide-for-developers-2026/ / 301
-/blog/json-comments-are-not-allowed-rfc-8259-explained/ /json-fixer/ 301
-/blog/how-to-fix-json-trailing-comma-issues-rfc-8259-explained/ /json-fixer/ 301
-/blog/convert-single-quotes-json-to-double-quotes/ /json-fixer/ 301
 /blog/swagger-viewer-docker/ /swagger-viewer/ 301
-/blog/swagger-viewer-not-displaying/ /swagger-viewer/ 301
-/blog/swagger-viewer-vscode/ /swagger-viewer/ 301
 /blog/view-openapi-and-swagger-files-online/ /swagger-viewer/ 301
 /blog/install-poor-mans-tsql-formatter/ /sql-formatter/ 301
 /blog/most-realistic-api-mocking-service/ /mock-api/ 301
@@ -66,7 +59,6 @@
 /xsd-complextype-to-json-schema/ /xsd-to-json-schema/#complextype 301
 /xsd-complextype-to-json-schema /xsd-to-json-schema/#complextype 301
 /blog/json-datei-oeffnen/ /json-viewer/ 301
-/blog/how-to-open-a-json-file-practical-guide-for-developers-with-real-fixes/ /json-viewer/ 301
 
 # Domain-age result pages (/domain-age/<domain>/) were rendered per domain by Django. The checker
 # reads ?domain= and runs the same lookup.

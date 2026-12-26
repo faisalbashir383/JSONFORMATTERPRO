@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "How to Convert Single Quotes to Double Quotes in JSON"
 category: "JSON Guides"
 excerpt: "Replacing every single quote sounds like the obvious fix, and it can silently damage your data. Here's the safe way in Python, JavaScript and the command line."
 meta_description: "JSON needs double quotes. Convert single-quoted JSON safely in Python, JavaScript or online, and avoid the find-and-replace mistake that corrupts text."
 tags: "JSON, Python, JavaScript"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T14:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: add where you usually run into single-quoted JSON, for example Python logs. Delete this line before publishing. -->
 Text like this looks like JSON, and it isn't:
 
 ```

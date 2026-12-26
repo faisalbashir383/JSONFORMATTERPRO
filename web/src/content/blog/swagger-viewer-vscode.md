@@ -1,14 +1,12 @@
 ---
-draft: "true"
 title: "How to Preview Swagger and OpenAPI Files in VS Code"
 category: "API Guides"
 excerpt: "Set up a live Swagger preview next to your YAML file, find the shortcut, split big specs into files, and know when a different viewer is the better choice."
 meta_description: "Preview Swagger and OpenAPI files in VS Code with the Swagger Viewer extension: setup, the Shift+Alt+P shortcut, settings and common fixes."
 tags: "Swagger, OpenAPI, VS Code, APIs"
-published_at: "2026-12-26T09:00:00+00:00"
+published_at: "2026-12-26T11:00:00+00:00"
 author_name: "Faisal Ahmad"
 ---
-<!-- FAISAL: add a screenshot of your own VS Code with a preview open, and say whether you prefer the tab or the browser. Delete this line before publishing. -->
 Editing an OpenAPI file without a preview is slow. You change an indent, push the file, open the docs, and find out you've moved a whole endpoint. With a preview beside the editor you see it as you type.
 
 ## Setting it up

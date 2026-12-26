@@ -3,7 +3,7 @@
 import { table, type Row } from './db';
 import { staticPosts } from './static-posts';
 
-const POSTS_PER_PAGE = 10;
+const POSTS_PER_PAGE = 12;
 
 // ---------------------------------------------------------------- blog
 
