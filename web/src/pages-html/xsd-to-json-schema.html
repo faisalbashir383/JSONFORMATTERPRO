@@ -59,7 +59,7 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
       "name": "How to create mock JSON from XSD?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Switch to the 'XSD to JSON Sample' tab. Paste your XSD file, and the tool will generate a valid JSON object populated with dummy data that conforms to your schema structure."
+        "text": "Switch to the 'XSD to JSON Sample' tab. Paste your XSD file, and the tool will generate a sample JSON object that follows its structure. Values for xs:pattern rules need filling in by hand."
       }
     },
     {
@@ -99,7 +99,7 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
       "name": "Does it support XML attributes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, XML attributes defined in your XSD are converted to JSON Schema properties, often treated as required fields depending on the 'use' attribute."
+        "text": "Yes. XML attributes become JSON Schema properties with an @ in front of the name, and are listed as required when the XSD says use=\"required\"."
       }
     }
   ]
@@ -523,7 +523,8 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
   "type": "object",
   "properties": {
     "id": { "type": "integer" }
-  }
+  },
+  "required": ["id"]
 }</pre>
                 </div>
             </div>
@@ -558,8 +559,8 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
         <div class="edge-case-card"
             style="background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
             <h3>3. XML Attributes</h3>
-            <p>XSD attributes (<code>xs:attribute</code>) are treated as regular JSON properties, often added to the
-                <code>required</code> list if use="required".
+            <p>XSD attributes (<code>xs:attribute</code>) become properties with an <code>@</code> in front of the name, and go in the
+                <code>required</code> list when the XSD says <code>use="required"</code>.
             </p>
             <div class="code-compare" style="display: grid; gap: 1rem;">
                 <div class="code-col">
@@ -609,29 +610,7 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
         <div style="margin-top: 1.5rem;">
             <div style="margin-top: 1.5rem;">
                 <h3>3. XSD to JSON Sample Generator</h3>
-                <p>Need dummy data for testing? This mode takes an XSD file and generates a valid JSON object that
-                    conforms
-                    to the schema. Great for seeding databases or mocking API endpoints before the backend is built.</p>
-            </div>
-
-            <div class="related-guides"
-                style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-border);">
-                <h3>Deep Dive Resources</h3>
-                <ul
-                    style="list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-                    <li>
-                        <a href="/xsd-to-json-schema-example/" class="secondary-btn"
-                            style="display: block; text-decoration: none;">
-                            📄 View XSD Conversion Examples
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/xsd-complextype-to-json-schema/" class="secondary-btn"
-                            style="display: block; text-decoration: none;">
-                            🧩 Handling ComplexTypes Guide
-                        </a>
-                    </li>
-                </ul>
+                <p>Need dummy data for testing? This mode takes an XSD file and generates a sample JSON object that follows the schema. Great for seeding databases or mocking API endpoints before the backend is built.</p>
             </div>
         </div>
 
@@ -702,11 +681,10 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
                 <div class="faq-item">
                     <div class="faq-question">Can I convert complex XSD types to JSON Schema?</div>
                     <div class="faq-answer">
-                        Yes. Our engine handles key XSD concepts: <code>complexTypes</code> become JSON properties,
-                        <code>sequences</code> suggest property order (though JSON is unordered), and
-                        <code>simpleTypes</code> with restrictions are mapped to JSON Schema `enum` or `pattern`
-                        constraints
-                        where possible.
+                        Yes. Our engine handles key XSD concepts: <code>complexTypes</code> become JSON objects,
+                        <code>sequences</code> become their properties (JSON has no fixed order, so the order isn't enforced), and
+                        <code>simpleTypes</code> with restrictions become JSON Schema <code>enum</code>, <code>pattern</code>,
+                        length and range rules.
                     </div>
                 </div>
                 <div class="faq-item">
@@ -893,47 +871,20 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
             return typeof val;
         }
 
-        // 2. XSD -> JSON Schema (Improved)
+        // 2. XSD -> JSON Schema (draft-07)
         function convertXsdToReference(xsdContent) {
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xsdContent, "text/xml");
-            checkParseError(xmlDoc);
-
-            const schema = {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "type": "object",
-                "properties": {}
-            };
-
-            const rootElements = getXsdElements(xmlDoc);
-
-            if (rootElements.length === 1) {
-                const root = rootElements[0];
-                schema.title = root.getAttribute('name');
-                Object.assign(schema, parseXsdElement(root));
-            } else {
-                // Multiple roots? Treat as properties of main schema
-                rootElements.forEach(el => {
-                    const name = el.getAttribute('name');
-                    if (name) schema.properties[name] = parseXsdElement(el);
-                });
-            }
-
-            return JSON.stringify(schema, null, 2);
+            return JSON.stringify(xsdToSchema(xsdContent), null, 2);
         }
 
         // 3. XSD -> JSON Sample
         function generateSampleFromXsd(xsdContent) {
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xsdContent, "text/xml");
-            checkParseError(xmlDoc);
-
-            const rootElements = getXsdElements(xmlDoc);
-            if (rootElements.length === 0) throw new Error("No root elements found in XSD");
-
-            const root = rootElements[0];
-            // If root is a complex type, generate object.
-            return generateMockData(root);
+            const schema = xsdToSchema(xsdContent);
+            if (!schema.title) {
+                const first = Object.values(schema.properties || {})[0];
+                if (!first) throw new Error("No root elements found in XSD");
+                return sampleFromSchema(first, schema.definitions || {}, []);
+            }
+            return sampleFromSchema(schema, schema.definitions || {}, []);
         }
 
         // --- Helpers ---
@@ -943,90 +894,214 @@ draft 07 generator, free xsd converter<!--@end:meta_keywords-->
             if (err.length > 0) throw new Error("Invalid XML content");
         }
 
-        function getXsdElements(doc) {
-            return Array.from(doc.querySelectorAll('*')).filter(el =>
-                el.localName === 'element' && el.parentNode.localName === 'schema'
-            );
-        }
+        const kids = (node, ...names) => Array.from(node.children).filter(c => names.includes(c.localName));
+        const localName = qname => qname.split(':').pop();
 
-        function parseXsdElement(node) {
-            // Recursive parsing for Schema generation
-            const type = node.getAttribute('type');
-            const name = node.getAttribute('name');
-            let schema = {};
+        const XSD_TYPES = {
+            boolean: { type: 'boolean' }, decimal: { type: 'number' }, float: { type: 'number' }, double: { type: 'number' },
+            integer: { type: 'integer' }, int: { type: 'integer' }, long: { type: 'integer' }, short: { type: 'integer' }, byte: { type: 'integer' },
+            nonNegativeInteger: { type: 'integer', minimum: 0 }, positiveInteger: { type: 'integer', minimum: 1 },
+            nonPositiveInteger: { type: 'integer', maximum: 0 }, negativeInteger: { type: 'integer', maximum: -1 },
+            unsignedLong: { type: 'integer', minimum: 0 }, unsignedInt: { type: 'integer', minimum: 0 },
+            unsignedShort: { type: 'integer', minimum: 0 }, unsignedByte: { type: 'integer', minimum: 0, maximum: 255 },
+            date: { type: 'string', format: 'date' }, dateTime: { type: 'string', format: 'date-time' }, anyURI: { type: 'string', format: 'uri' }
+        };
 
-            // Simple type mapping
-            if (type) {
-                const t = type.split(':').pop();
-                const map = {
-                    'string': 'string', 'integer': 'integer', 'int': 'integer',
-                    'long': 'integer', 'decimal': 'number', 'float': 'number',
-                    'boolean': 'boolean', 'date': 'string', 'dateTime': 'string'
-                };
-                if (map[t]) schema.type = map[t];
-                else schema.type = 'string'; // Default fallback
-            }
+        function xsdToSchema(xsdContent) {
+            const xmlDoc = new DOMParser().parseFromString(xsdContent, "text/xml");
+            checkParseError(xmlDoc);
+            const top = xmlDoc.documentElement;
+            if (top.localName !== 'schema') throw new Error("This doesn't look like an XSD: the root element should be xs:schema");
 
-            // Complex Type handling (Inline)
-            // Look for direct complexType child
-            const complex = Array.from(node.children).find(c => c.localName === 'complexType');
-            if (complex) {
+            const roots = kids(top, 'element');
+            const ctx = {
+                types: new Set(kids(top, 'complexType', 'simpleType').map(t => t.getAttribute('name'))),
+                elements: new Map(roots.map(e => [e.getAttribute('name'), e])),
+                groups: new Map(kids(top, 'group').map(g => [g.getAttribute('name'), g])),
+                open: []
+            };
+            const definitions = {};
+            kids(top, 'complexType', 'simpleType').forEach(t => {
+                definitions[t.getAttribute('name')] = t.localName === 'complexType' ? parseComplexType(t, ctx) : parseSimpleType(t, ctx);
+            });
+
+            let schema = { "$schema": "http://json-schema.org/draft-07/schema#" };
+            if (roots.length === 1) {
+                schema.title = roots[0].getAttribute('name');
+                const root = parseElement(roots[0], ctx);
+                // Draft-07 ignores keywords next to $ref, so wrap it.
+                Object.assign(schema, root.$ref ? { allOf: [root] } : root);
+            } else {
                 schema.type = 'object';
                 schema.properties = {};
-                const seq = Array.from(complex.children).find(c => c.localName === 'sequence');
-                if (seq) {
-                    Array.from(seq.children).forEach(child => {
-                        if (child.localName === 'element') {
-                            const cName = child.getAttribute('name');
-                            const cMax = child.getAttribute('maxOccurs');
-                            if (cMax === 'unbounded') {
-                                schema.properties[cName] = {
-                                    type: 'array',
-                                    items: parseXsdElement(child)
-                                };
-                            } else {
-                                schema.properties[cName] = parseXsdElement(child);
-                            }
-                        }
-                    });
-                }
+                roots.forEach(el => { schema.properties[el.getAttribute('name')] = parseElement(el, ctx); });
             }
-
+            if (Object.keys(definitions).length) schema.definitions = definitions;
             return schema;
         }
 
-        function generateMockData(node) {
+        function typeSchema(qname, ctx) {
+            const name = localName(qname);
+            if (ctx.types.has(name)) return { "$ref": `#/definitions/${name}` };
+            return { ...(XSD_TYPES[name] || { type: 'string' }) };
+        }
+
+        function parseElement(node, ctx) {
+            const ref = node.getAttribute('ref');
+            if (ref) {
+                const target = ctx.elements.get(localName(ref));
+                // An element that contains itself can't be written inline.
+                if (!target || ctx.open.includes(target)) return {};
+                ctx.open.push(target);
+                const result = parseElement(target, ctx);
+                ctx.open.pop();
+                return result;
+            }
+            const complex = kids(node, 'complexType')[0];
+            if (complex) return parseComplexType(complex, ctx);
+            const simple = kids(node, 'simpleType')[0];
+            if (simple) return parseSimpleType(simple, ctx);
             const type = node.getAttribute('type');
-            if (type) {
-                const t = type.split(':').pop();
-                if (t === 'string') return "sample_string";
-                if (t === 'integer' || t === 'int') return 123;
-                if (t === 'boolean') return true;
-                if (t === 'date') return "2023-01-01";
-            }
+            return type ? typeSchema(type, ctx) : { type: 'string' };
+        }
 
-            // Complex check
-            const complex = Array.from(node.children).find(c => c.localName === 'complexType');
-            if (complex) {
-                const obj = {};
-                const seq = Array.from(complex.children).find(c => c.localName === 'sequence');
-                if (seq) {
-                    Array.from(seq.children).forEach(child => {
-                        if (child.localName === 'element') {
-                            const name = child.getAttribute('name');
-                            const max = child.getAttribute('maxOccurs');
-                            if (max === 'unbounded') {
-                                obj[name] = [generateMockData(child)]; // Array with 1 sample
-                            } else {
-                                obj[name] = generateMockData(child);
-                            }
-                        }
-                    });
+        function parseSimpleType(node, ctx) {
+            const list = kids(node, 'list')[0];
+            if (list) return { type: 'array', items: list.getAttribute('itemType') ? typeSchema(list.getAttribute('itemType'), ctx) : { type: 'string' } };
+            const union = kids(node, 'union')[0];
+            if (union) return { anyOf: (union.getAttribute('memberTypes') || '').split(/\s+/).filter(Boolean).map(t => typeSchema(t, ctx)).concat(kids(union, 'simpleType').map(t => parseSimpleType(t, ctx))) };
+            const restriction = kids(node, 'restriction')[0];
+            if (!restriction) return { type: 'string' };
+
+            const base = typeSchema(restriction.getAttribute('base') || 'string', ctx);
+            const rules = {};
+            const numeric = base.type === 'integer' || base.type === 'number';
+            const values = name => kids(restriction, name).map(n => n.getAttribute('value'));
+            const enums = values('enumeration');
+            if (enums.length) rules.enum = numeric ? enums.map(Number) : enums;
+            const patterns = values('pattern');
+            // XSD patterns always match the whole value; JSON Schema patterns don't unless anchored.
+            if (patterns.length) rules.pattern = `^(?:${patterns.join('|')})$`;
+            const numbers = { length: ['minLength', 'maxLength'], minLength: ['minLength'], maxLength: ['maxLength'], minInclusive: ['minimum'], maxInclusive: ['maximum'], minExclusive: ['exclusiveMinimum'], maxExclusive: ['exclusiveMaximum'] };
+            for (const [facet, keys] of Object.entries(numbers)) {
+                const value = values(facet)[0];
+                if (value !== undefined && !isNaN(value)) keys.forEach(k => { rules[k] = Number(value); });
+            }
+            if (base.$ref) return Object.keys(rules).length ? { allOf: [base, rules] } : base;
+            return { ...base, ...rules };
+        }
+
+        function parseComplexType(node, ctx) {
+            const out = { type: 'object', properties: {}, required: [], choices: [] };
+            let base = null;
+            const content = kids(node, 'complexContent', 'simpleContent')[0];
+            const derived = content && kids(content, 'extension', 'restriction')[0];
+            if (derived) {
+                const baseType = derived.getAttribute('base');
+                if (content.localName === 'simpleContent') {
+                    out.properties['#text'] = typeSchema(baseType, ctx);
+                    out.required.push('#text');
+                } else if (derived.localName === 'extension') {
+                    base = typeSchema(baseType, ctx);
                 }
-                return obj;
             }
+            const body = derived || node;
+            kids(body, 'sequence', 'all', 'choice', 'group').forEach(g => parseGroup(g, ctx, out, false));
+            kids(body, 'attribute').forEach(a => {
+                const name = a.getAttribute('name') || localName(a.getAttribute('ref') || '');
+                if (!name || a.getAttribute('use') === 'prohibited') return;
+                const simple = kids(a, 'simpleType')[0];
+                out.properties['@' + name] = simple ? parseSimpleType(simple, ctx) : typeSchema(a.getAttribute('type') || 'string', ctx);
+                if (a.getAttribute('use') === 'required') out.required.push('@' + name);
+            });
 
-            return "value";
+            const schema = { type: 'object', properties: out.properties };
+            if (out.required.length) schema.required = out.required;
+            if (out.choices.length === 1) schema.oneOf = out.choices[0];
+            else if (out.choices.length) schema.allOf = out.choices.map(oneOf => ({ oneOf }));
+            return base ? { allOf: [base, schema] } : schema;
+        }
+
+        // Adds a sequence/all/choice/group to `out` and returns the names it always requires.
+        function parseGroup(group, ctx, out, optional) {
+            if (group.localName === 'group') {
+                const target = ctx.groups.get(localName(group.getAttribute('ref') || ''));
+                if (!target || ctx.open.includes(target)) return [];
+                ctx.open.push(target);
+                const names = kids(target, 'sequence', 'all', 'choice').flatMap(g => parseGroup(g, ctx, out, optional || group.getAttribute('minOccurs') === '0'));
+                ctx.open.pop();
+                return names;
+            }
+            const isChoice = group.localName === 'choice';
+            const groupMax = group.getAttribute('maxOccurs') || '1';
+            const repeats = groupMax === 'unbounded' || Number(groupMax) > 1;
+            const skip = optional || group.getAttribute('minOccurs') === '0';
+            const names = [];
+            const branches = [];
+            kids(group, 'element', 'sequence', 'all', 'choice', 'group').forEach(child => {
+                if (child.localName !== 'element') {
+                    const inner = parseGroup(child, ctx, out, skip || isChoice);
+                    names.push(...inner);
+                    branches.push(inner);
+                    return;
+                }
+                const name = child.getAttribute('name') || localName(child.getAttribute('ref') || '');
+                const min = Number(child.getAttribute('minOccurs') || 1);
+                const max = child.getAttribute('maxOccurs') || '1';
+                let schema = parseElement(child, ctx);
+                if (repeats || max === 'unbounded' || Number(max) > 1) {
+                    schema = { type: 'array', items: schema };
+                    if (!repeats && min > 1) schema.minItems = min;
+                    if (!repeats && max !== 'unbounded') schema.maxItems = Number(max);
+                }
+                out.properties[name] = schema;
+                if (min > 0) names.push(name);
+                branches.push(min > 0 ? [name] : []);
+            });
+            if (!isChoice) {
+                if (!skip) names.forEach(n => { if (!out.required.includes(n)) out.required.push(n); });
+                return names;
+            }
+            // Exactly one branch. Skipped when a branch can be empty, because "none of them" is then valid too.
+            if (!skip && !repeats && branches.length > 1 && branches.every(b => b.length)) out.choices.push(branches.map(required => ({ required })));
+            return [];
+        }
+
+        // Returns undefined where a type contains itself, so that field is left out of the sample.
+        function sampleFromSchema(schema, defs, seen) {
+            if (!Object.keys(schema).length) return undefined;
+            if (schema.$ref) {
+                const name = schema.$ref.split('/').pop();
+                if (seen.includes(name) || !defs[name]) return undefined;
+                return sampleFromSchema(defs[name], defs, seen.concat(name));
+            }
+            if (schema.allOf && !schema.properties) {
+                const parts = schema.allOf.map(s => sampleFromSchema(s, defs, seen));
+                if (parts.every(p => p && typeof p === 'object' && !Array.isArray(p))) return Object.assign({}, ...parts);
+                const rules = schema.allOf.find(s => s.enum);
+                return rules ? rules.enum[0] : parts[0];
+            }
+            if (schema.anyOf) return schema.anyOf.length ? sampleFromSchema(schema.anyOf[0], defs, seen) : "value";
+            if (schema.enum) return schema.enum[0];
+            if (schema.type === 'array') return Array.from({ length: schema.minItems || 1 }, () => sampleFromSchema(schema.items, defs, seen)).filter(v => v !== undefined);
+            if (schema.type === 'object') {
+                // Where the schema offers a choice, keep the first option only.
+                const choices = [schema.oneOf, ...(schema.allOf || []).map(s => s.oneOf)].filter(Boolean);
+                const unused = new Set(choices.flatMap(options => options.slice(1).flatMap(o => o.required)));
+                return Object.fromEntries(Object.entries(schema.properties).filter(([k]) => !unused.has(k)).map(([k, v]) => [k, sampleFromSchema(v, defs, seen)]).filter(([, v]) => v !== undefined));
+            }
+            if (schema.type === 'boolean') return true;
+            if (schema.type === 'integer' || schema.type === 'number') {
+                if (schema.minimum !== undefined) return schema.minimum;
+                if (schema.exclusiveMinimum !== undefined) return schema.exclusiveMinimum + 1;
+                if (schema.maximum !== undefined) return Math.min(schema.maximum, 123);
+                return schema.type === 'integer' ? 123 : 123.45;
+            }
+            if (schema.format === 'date') return "2026-01-15";
+            if (schema.format === 'date-time') return "2026-01-15T09:30:00Z";
+            if (schema.format === 'uri') return "https://example.com";
+            const text = "sample_string".slice(0, schema.maxLength);
+            return text.padEnd(schema.minLength || 0, 'x');
         }
 
         function copyOutput() {

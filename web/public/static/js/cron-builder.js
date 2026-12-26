@@ -94,8 +94,13 @@ document.addEventListener('DOMContentLoaded', function () {
         // Build description
         let parts = [];
 
+        // A fixed hour and minute read as a clock time
+        const fixedTime = /^\d+$/.test(minute) && /^\d+$/.test(hour);
+
         // Minute
-        if (minute === '*') {
+        if (fixedTime) {
+            parts.push(`At ${hour % 12 || 12}:${minute.padStart(2, '0')} ${hour >= 12 ? 'PM' : 'AM'}`);
+        } else if (minute === '*') {
             parts.push('Every minute');
         } else if (minute.startsWith('*/')) {
             parts.push(`Every ${minute.slice(2)} minutes`);
@@ -104,14 +109,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Hour
-        if (hour !== '*') {
+        if (hour !== '*' && !fixedTime) {
             if (hour.startsWith('*/')) {
                 parts.push(`every ${hour.slice(2)} hours`);
             } else {
                 const h = parseInt(hour);
                 const ampm = h >= 12 ? 'PM' : 'AM';
                 const h12 = h % 12 || 12;
-                parts.push(`at ${h12}:00 ${ampm}`);
+                parts.push(`from ${h12}:00 to ${h12}:59 ${ampm}`);
             }
         }
 
@@ -120,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (day === 'L') {
                 parts.push('on the last day of the month');
             } else {
-                parts.push(`on day ${day}`);
+                parts.push(day.includes(',') ? `on days ${day.replace(',', ' and ')}` : `on day ${day}`);
             }
         }
 

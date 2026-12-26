@@ -1,7 +1,6 @@
-<!--@block:title-->JSON to TOON Converter - Reduce LLM Tokens by 60% [2025]<!--@end:title-->
-<!--@block:meta_title-->JSON to TOON Converter - Token Optimization for LLMs Free<!--@end:meta_title-->
-<!--@block:meta_description-->Free JSON to TOON converter for developers. Reduce GPT-4, Claude, and Gemini API token usage
-by 30-60%. Real-time token counter. 100% client-side and private.<!--@end:meta_description-->
+<!--@block:title-->JSON to TOON Converter with Real Token Counts<!--@end:title-->
+<!--@block:meta_title-->JSON to TOON Converter with Real Token Counts<!--@end:meta_title-->
+<!--@block:meta_description-->Convert JSON to TOON and back in your browser. Compare real token counts with formatted and compact JSON to see whether TOON saves anything for your data.<!--@end:meta_description-->
 <!--@block:meta_keywords-->json to toon, toon converter, token oriented object notation, reduce llm tokens, gpt-4 token
 saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
 <!--@block:canonical_url-->https://jsonformatterspro.com/toon-converter/<!--@end:canonical_url-->
@@ -11,7 +10,7 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "JSON to TOON Converter",
-  "description": "Convert JSON to TOON format to reduce LLM API token usage by 30-60%.",
+  "description": "Convert JSON to TOON and back, and compare the token counts.",
   "url": "https://jsonformatterspro.com/toon-converter/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web Browser",
@@ -23,8 +22,8 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
   "featureList": [
     "JSON to TOON Conversion",
     "TOON to JSON Conversion",
-    "Real-time Token Counter",
-    "LLM Cost Calculator",
+    "Token Counter",
+    "Cost Estimate",
     "Tabular Array Detection"
   ]
 }
@@ -36,10 +35,10 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is TOON format?",
+      "name": "What is TOON?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TOON (Token-Oriented Object Notation) is a compact data format designed to reduce token usage when sending data to LLMs like GPT-4, Claude, and Gemini. It typically reduces tokens by 30-60% compared to JSON."
+        "text": "TOON (Token-Oriented Object Notation) is a text format for the same data JSON holds, written to use fewer tokens in prompts for language models. It uses indentation instead of braces, and turns lists of similar objects into a table with the field names written once."
       }
     },
     {
@@ -47,7 +46,7 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
       "name": "How much can I save with TOON?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TOON typically reduces token usage by 30-60%, which directly translates to cost savings on LLM API calls. For uniform arrays of objects, savings can exceed 50%."
+        "text": "It depends on the shape of the data. In our test, a list of 50 users took 41% fewer tokens than compact JSON. A nested settings object took 14% more. Paste your own data to see the real number."
       }
     },
     {
@@ -55,23 +54,23 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
       "name": "Is TOON conversion lossless?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can convert JSON to TOON and back to JSON without losing any data. TOON preserves all data types including strings, numbers, booleans, null values, arrays, and nested objects."
+        "text": "Yes for normal JSON data. This page uses the format's official library, and you can check by converting the TOON back to JSON. Extra spaces and the original number formatting, such as 1.0 instead of 1, aren't kept."
       }
     },
     {
       "@type": "Question",
-      "name": "When should I use TOON vs JSON?",
+      "name": "When should I use TOON instead of JSON?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use TOON when sending data to LLMs to reduce API costs. Use JSON for standard API communication and configuration files. TOON is optimized specifically for LLM input."
+        "text": "Use it for long lists of similar records inside a prompt. Keep JSON for APIs, config files, storage and deeply nested data."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my data secure?",
+      "name": "Is my data private?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. All conversion happens in your browser. Your data never leaves your device."
+        "text": "Yes. The conversion and the token count run in your browser, and your data isn't uploaded."
       }
     }
   ]
@@ -557,14 +556,13 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
 <!--@block:content-->
 <div class="tool-header">
     <h1>🔄 JSON to TOON Converter</h1>
-    <p>Convert JSON to Token-Oriented Object Notation and reduce your LLM API costs</p>
-    <div class="savings-badge">💰 Save 30-60% on LLM Tokens</div>
+    <p>Convert JSON to Token-Oriented Object Notation and back, and see if it really saves tokens</p>
 </div>
 
 <div class="stats-bar">
     <div class="stat-card json">
         <div class="stat-value" id="jsonTokens">0</div>
-        <div class="stat-label">JSON Tokens</div>
+        <div class="stat-label">Compact JSON Tokens</div>
     </div>
     <div class="stat-card toon">
         <div class="stat-value" id="toonTokens">0</div>
@@ -572,11 +570,11 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
     </div>
     <div class="stat-card savings">
         <div class="stat-value" id="tokenSavings">0%</div>
-        <div class="stat-label">Token Savings</div>
+        <div class="stat-label">Saved by TOON</div>
     </div>
     <div class="stat-card">
-        <div class="stat-value" id="monthlySavings">$0</div>
-        <div class="stat-label">Est. Monthly Savings*</div>
+        <div class="stat-value" id="prettyTokens">0</div>
+        <div class="stat-label">Formatted JSON Tokens</div>
     </div>
 </div>
 
@@ -593,38 +591,33 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
             <div class="panel-actions"><button class="panel-btn" id="copyToonBtn">📋 Copy</button><button
                     class="panel-btn" id="downloadToonBtn">💾 Download</button></div>
         </div>
-        <textarea id="toonOutput" class="editor-area" placeholder="TOON output will appear here..." readonly></textarea>
+        <textarea id="toonOutput" class="editor-area" placeholder="TOON appears here. You can also paste TOON and convert it to JSON."></textarea>
     </div>
 </div>
 
 <div class="action-row">
     <button class="convert-btn to-toon" id="convertToToonBtn">⚡ Convert to TOON</button>
     <button class="convert-btn to-json" id="convertToJsonBtn">🔄 Convert to JSON</button>
-    <button class="secondary-btn" id="swapBtn">↔️ Swap</button>
 </div>
 
 <div class="cost-calculator">
-    <div class="calc-header">💰 LLM Cost Calculator</div>
+    <div class="calc-header">What would that save you?</div>
     <div class="calc-grid">
         <div class="calc-item">
-            <div class="calc-value" id="gpt4Cost">$0.00</div>
-            <div class="calc-label">GPT-4 Turbo Savings/Request</div>
+            <label class="calc-label" for="pricePerMillion">Your model's input price, $ per million tokens</label>
+            <input type="number" id="pricePerMillion" value="3" min="0" step="0.1" style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text);">
         </div>
         <div class="calc-item">
-            <div class="calc-value" id="claudeCost">$0.00</div>
-            <div class="calc-label">Claude 3.5 Savings/Request</div>
+            <label class="calc-label" for="requestsPerDay">Requests per day with this data</label>
+            <input type="number" id="requestsPerDay" value="1000" min="0" step="100" style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text);">
         </div>
         <div class="calc-item">
-            <div class="calc-value" id="geminiCost">$0.00</div>
-            <div class="calc-label">Gemini 1.5 Savings/Request</div>
-        </div>
-        <div class="calc-item">
-            <div class="calc-value" id="yearSavings">$0</div>
-            <div class="calc-label">Est. Yearly Savings (100 req/day)</div>
+            <div class="calc-value" id="monthlySavings">$0.00</div>
+            <div class="calc-label">Difference per 30 days, compared with compact JSON</div>
         </div>
     </div>
-    <p style="font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 1rem;">* Estimates based on 100
-        requests/day. Actual savings depend on your data structure.</p>
+    <p style="font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 1rem;">Tokens are counted with OpenAI's
+        o200k tokenizer. Other models split text differently, so treat the numbers as a close estimate for them.</p>
 </div>
 
 <div class="info-grid">
@@ -636,8 +629,8 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
             </svg> Tool Features</h2>
         <ul class="feature-list">
             <li><strong>Bidirectional:</strong> Convert JSON to TOON and TOON back to JSON.</li>
-            <li><strong>Token Counter:</strong> Real-time token count comparison.</li>
-            <li><strong>Cost Estimator:</strong> See estimated savings for GPT-4, Claude, and Gemini.</li>
+            <li><strong>Token Counter:</strong> Compares TOON with compact and formatted JSON.</li>
+            <li><strong>Cost Estimate:</strong> Uses your own price and number of requests.</li>
             <li><strong>100% Private:</strong> All processing happens in your browser.</li>
         </ul>
     </div>
@@ -651,8 +644,8 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
             LLMs as context.</p>
         <ul class="feature-list">
             <li><strong>User lists, product catalogs:</strong> Uniform arrays of objects see the biggest savings.</li>
-            <li><strong>RAG context:</strong> Summarize retrieved documents more efficiently.</li>
-            <li><strong>Agent state:</strong> Pass complex state objects with fewer tokens.</li>
+            <li><strong>Logs, events and table rows:</strong> The field names are written once instead of on every row.</li>
+            <li><strong>Not for nested settings:</strong> Compact JSON is usually shorter there.</li>
         </ul>
     </div>
 </div>
@@ -679,129 +672,85 @@ saver, llm cost reduction, compact json for ai<!--@end:meta_keywords-->
     </div>
 </div>
 
-<div class="related-articles" style="margin-top: 2rem;">
-    <h2 class="section-title">📚 Learn More About TOON</h2>
-    <div class="articles-grid">
-        <a href="/blog/toon-format-token-oriented-object-notation-complete-guide/" class="article-card">
-            <h3>TOON Format: Complete Guide</h3>
-            <p>Learn everything about TOON syntax, benefits, and conversion with code examples.</p>
-        </a>
-        <a href="/blog/json-to-toon-conversion-step-by-step-tutorial-with-examples/" class="article-card">
-            <h3>JSON to TOON Tutorial</h3>
-            <p>Step-by-step conversion tutorial with JavaScript and Python implementations.</p>
-        </a>
-        <a href="/blog/optimizing-llm-costs-with-toon-practical-token-reduction-strategies/" class="article-card">
-            <h3>Optimizing LLM Costs</h3>
-            <p>Practical strategies to reduce API costs by 30-60% using TOON format.</p>
-        </a>
-    </div>
-</div>
-
 <div class="faq-section">
     <h2>❓ Frequently Asked Questions</h2>
     <div class="faq-item">
-        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>What is TOON
-                (Token-Oriented Object Notation)?</span><span class="icon">+</span></div>
-        <div class="faq-answer">TOON is a compact data format designed for LLMs. It uses 30-60% fewer tokens than JSON
-            by eliminating braces, brackets, and excessive quotes.</div>
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>What is TOON?</span><span class="icon">+</span></div>
+        <div class="faq-answer">TOON (Token-Oriented Object Notation) is a text format for the same data JSON holds, written to use fewer tokens in prompts for language models. It uses indentation instead of braces, and turns lists of similar objects into a table with the field names written once.</div>
     </div>
     <div class="faq-item">
-        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>How does TOON reduce token
-                usage?</span><span class="icon">+</span></div>
-        <div class="faq-answer">TOON uses indentation instead of braces, converts uniform arrays to CSV-like tables, and
-            removes unnecessary quotes.</div>
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>How much can I save with TOON?</span><span class="icon">+</span></div>
+        <div class="faq-answer">It depends on the shape of the data. In our test, a list of 50 users took 41% fewer tokens than compact JSON. A nested settings object took 14% more. Paste your own data to see the real number.</div>
     </div>
     <div class="faq-item">
-        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>Is TOON conversion
-                lossless?</span><span class="icon">+</span></div>
-        <div class="faq-answer">Yes! TOON preserves all data types. JSON → TOON → JSON round trips are fully lossless.
-        </div>
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>Is TOON conversion lossless?</span><span class="icon">+</span></div>
+        <div class="faq-answer">Yes for normal JSON data. This page uses the format's official library, and you can check by converting the TOON back to JSON. Extra spaces and the original number formatting, such as 1.0 instead of 1, aren't kept.</div>
     </div>
     <div class="faq-item">
-        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>When should I use TOON vs
-                JSON?</span><span class="icon">+</span></div>
-        <div class="faq-answer">Use TOON for LLM context. Use JSON for APIs and configuration files.</div>
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>When should I use TOON instead of JSON?</span><span class="icon">+</span></div>
+        <div class="faq-answer">Use it for long lists of similar records inside a prompt. Keep JSON for APIs, config files, storage and deeply nested data.</div>
     </div>
     <div class="faq-item">
-        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>Is my data
-                secure?</span><span class="icon">+</span></div>
-        <div class="faq-answer">All conversion is 100% client-side. Your data never leaves your browser.</div>
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')"><span>Is my data private?</span><span class="icon">+</span></div>
+        <div class="faq-answer">Yes. The conversion and the token count run in your browser, and your data isn't uploaded.</div>
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
 <!--@end:content-->
 <!--@block:extra_js-->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const jsonInput = document.getElementById('jsonInput');
-        const toonOutput = document.getElementById('toonOutput');
-        const jsonTokensEl = document.getElementById('jsonTokens');
-        const toonTokensEl = document.getElementById('toonTokens');
-        const tokenSavingsEl = document.getElementById('tokenSavings');
-        const monthlySavingsEl = document.getElementById('monthlySavings');
-        const toast = document.getElementById('toast');
-        const sampleData = { "users": [{ "id": 1, "name": "Alice Johnson", "email": "alice@example.com", "role": "Developer", "active": true }, { "id": 2, "name": "Bob Smith", "email": "bob@example.com", "role": "Designer", "active": true }, { "id": 3, "name": "Charlie Brown", "email": "charlie@example.com", "role": "Manager", "active": false }], "metadata": { "version": "1.0", "generated": "2024-01-15" } };
+<script type="module">
+    // The official TOON library, and OpenAI's tokenizer for the counts. Versions are pinned.
+    const libraries = Promise.all([import('https://esm.sh/@toon-format/toon@4.4.0'), import('https://esm.sh/gpt-tokenizer@4.1.2')]);
+    libraries.catch(() => showToast('The converter could not load. Check your connection and reload the page.'));
 
-        document.getElementById('sampleBtn').addEventListener('click', () => { jsonInput.value = JSON.stringify(sampleData, null, 2); convertToToon(); });
-        document.getElementById('clearJsonBtn').addEventListener('click', () => { jsonInput.value = ''; toonOutput.value = ''; updateStats(0, 0); });
-        document.getElementById('convertToToonBtn').addEventListener('click', convertToToon);
-        document.getElementById('convertToJsonBtn').addEventListener('click', convertToJson);
-        document.getElementById('copyToonBtn').addEventListener('click', () => { navigator.clipboard.writeText(toonOutput.value); showToast('TOON copied to clipboard!'); });
-        document.getElementById('downloadToonBtn').addEventListener('click', () => { const blob = new Blob([toonOutput.value], { type: 'text/plain' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'data.toon'; link.click(); });
-        document.getElementById('swapBtn').addEventListener('click', () => { const temp = jsonInput.value; jsonInput.value = toonOutput.value; toonOutput.value = temp; });
+    const $ = id => document.getElementById(id);
+    const jsonInput = $('jsonInput'), toonOutput = $('toonOutput'), toast = $('toast');
+    const sampleData = { users: [{ id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Developer', active: true }, { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Designer', active: true }, { id: 3, name: 'Carla Diaz', email: 'carla@example.com', role: 'Manager', active: false }], metadata: { version: '1.0', generated: '2026-01-15' } };
+    let savedTokens = 0;
 
-        function countTokens(str) { return str.split(/[\s\[\]{},:\"]+/).filter(s => s.length > 0).length + (str.match(/[\[\]{},:\"]/g) || []).length; }
-        function updateStats(jsonCount, toonCount) {
-            jsonTokensEl.textContent = jsonCount; toonTokensEl.textContent = toonCount;
-            const savings = jsonCount > 0 ? Math.round((1 - toonCount / jsonCount) * 100) : 0;
-            tokenSavingsEl.textContent = savings + '%';
-            const savedTokens = jsonCount - toonCount;
-            const monthlySaves = Math.round(savedTokens * 0.00001 * 100 * 30);
-            monthlySavingsEl.textContent = '$' + monthlySaves;
-            document.getElementById('gpt4Cost').textContent = '$' + (savedTokens * 0.00001).toFixed(4);
-            document.getElementById('claudeCost').textContent = '$' + (savedTokens * 0.000003).toFixed(4);
-            document.getElementById('geminiCost').textContent = '$' + (savedTokens * 0.0000005).toFixed(5);
-            document.getElementById('yearSavings').textContent = '$' + (monthlySaves * 12);
-        }
+    function showToast(msg) { toast.textContent = msg; toast.style.display = 'block'; setTimeout(() => { toast.style.display = 'none'; }, 4000); }
 
-        function jsonToToon(obj, indent = 0) {
-            const pad = '  '.repeat(indent);
-            if (obj === null) return 'null';
-            if (typeof obj === 'boolean') return obj.toString();
-            if (typeof obj === 'number') return obj.toString();
-            if (typeof obj === 'string') return /[\n:,\[\]{}]/.test(obj) ? JSON.stringify(obj) : obj;
-            if (Array.isArray(obj)) {
-                if (obj.length === 0) return '[]';
-                if (obj.every(item => typeof item === 'object' && item !== null && !Array.isArray(item))) {
-                    const keys = [...new Set(obj.flatMap(item => Object.keys(item)))];
-                    if (keys.length > 0) {
-                        let result = `[${obj.length}]\n${pad}  @${keys.join(',')}\n`;
-                        obj.forEach(item => { result += pad + '  ' + keys.map(k => jsonToToon(item[k] !== undefined ? item[k] : null, 0)).join(',') + '\n'; });
-                        return result.trimEnd();
-                    }
-                }
-                return '[\n' + obj.map(item => pad + '  ' + jsonToToon(item, indent + 1)).join('\n') + '\n' + pad + ']';
-            }
-            if (typeof obj === 'object') {
-                const entries = Object.entries(obj);
-                if (entries.length === 0) return '{}';
-                return entries.map(([k, v]) => `${pad}${k}: ${jsonToToon(v, indent + 1)}`).join('\n');
-            }
-            return String(obj);
-        }
+    function updateCost() {
+        const cost = savedTokens / 1e6 * (Number($('pricePerMillion').value) || 0) * (Number($('requestsPerDay').value) || 0) * 30;
+        $('monthlySavings').textContent = `${cost < 0 ? '-' : ''}$${Math.abs(cost).toFixed(2)}`;
+    }
 
-        function convertToToon() {
-            try {
-                const json = JSON.parse(jsonInput.value);
-                const toon = jsonToToon(json);
-                toonOutput.value = toon;
-                updateStats(countTokens(jsonInput.value), countTokens(toon));
-            } catch (e) { toonOutput.value = 'Error: Invalid JSON\n' + e.message; }
-        }
+    function updateStats(data, toon, countTokens) {
+        const compact = data === undefined ? 0 : countTokens(JSON.stringify(data));
+        const toonCount = data === undefined ? 0 : countTokens(toon);
+        savedTokens = compact - toonCount;
+        $('jsonTokens').textContent = compact;
+        $('toonTokens').textContent = toonCount;
+        $('prettyTokens').textContent = data === undefined ? 0 : countTokens(JSON.stringify(data, null, 2));
+        $('tokenSavings').textContent = `${compact ? Math.round(savedTokens / compact * 100) : 0}%`;
+        updateCost();
+    }
 
-        function convertToJson() { showToast('TOON to JSON requires parsing TOON grammar. Paste JSON in left panel.'); }
-        function showToast(msg) { toast.textContent = msg; toast.style.display = 'block'; setTimeout(() => { toast.style.display = 'none'; }, 3000); }
-    });
+    async function convertToToon() {
+        const [{ encode }, { countTokens }] = await libraries;
+        let data;
+        try { data = JSON.parse(jsonInput.value); } catch (e) { return showToast('Invalid JSON: ' + e.message); }
+        toonOutput.value = encode(data);
+        updateStats(data, toonOutput.value, countTokens);
+    }
+
+    async function convertToJson() {
+        const [{ decode }, { countTokens }] = await libraries;
+        if (!toonOutput.value.trim()) return showToast('Paste TOON in the right-hand box first.');
+        let data;
+        try { data = decode(toonOutput.value); } catch (e) { return showToast('Invalid TOON: ' + e.message); }
+        jsonInput.value = JSON.stringify(data, null, 2);
+        updateStats(data, toonOutput.value, countTokens);
+    }
+
+    $('sampleBtn').addEventListener('click', () => { jsonInput.value = JSON.stringify(sampleData, null, 2); convertToToon(); });
+    $('clearJsonBtn').addEventListener('click', () => { jsonInput.value = ''; toonOutput.value = ''; updateStats(); });
+    $('convertToToonBtn').addEventListener('click', convertToToon);
+    $('convertToJsonBtn').addEventListener('click', convertToJson);
+    $('pricePerMillion').addEventListener('input', updateCost);
+    $('requestsPerDay').addEventListener('input', updateCost);
+    $('copyToonBtn').addEventListener('click', () => { navigator.clipboard.writeText(toonOutput.value); showToast('TOON copied to clipboard!'); });
+    $('downloadToonBtn').addEventListener('click', () => { const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([toonOutput.value], { type: 'text/plain' })); link.download = 'data.toon'; link.click(); URL.revokeObjectURL(link.href); });
 </script>
 <!--@end:extra_js-->

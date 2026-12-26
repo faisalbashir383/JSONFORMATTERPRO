@@ -737,11 +737,11 @@ twitter meta generator, facebook og generator, linkedin meta tags, meta tag crea
             if (sn) code += `<meta property="og:site_name" content="${escapeHtml(sn)}">\n`;
 
             code += `\n<!-- Twitter -->\n`;
-            code += `<meta property="twitter:card" content="${tc}">\n`;
-            if (canonical) code += `<meta property="twitter:url" content="${escapeHtml(canonical)}">\n`;
-            if (ogt) code += `<meta property="twitter:title" content="${escapeHtml(ogt)}">\n`;
-            if (ogd) code += `<meta property="twitter:description" content="${escapeHtml(ogd)}">\n`;
-            if (ogi) code += `<meta property="twitter:image" content="${escapeHtml(ogi)}">\n`;
+            code += `<meta name="twitter:card" content="${tc}">\n`;
+            if (canonical) code += `<meta name="twitter:url" content="${escapeHtml(canonical)}">\n`;
+            if (ogt) code += `<meta name="twitter:title" content="${escapeHtml(ogt)}">\n`;
+            if (ogd) code += `<meta name="twitter:description" content="${escapeHtml(ogd)}">\n`;
+            if (ogi) code += `<meta name="twitter:image" content="${escapeHtml(ogi)}">\n`;
             if (ts) code += `<meta name="twitter:site" content="${escapeHtml(ts)}">\n`;
 
             generatedCode = code;
@@ -751,7 +751,7 @@ twitter meta generator, facebook og generator, linkedin meta tags, meta tag crea
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;
-            return div.innerHTML;
+            return div.innerHTML.replace(/"/g, '&quot;');
         }
 
         function syntaxHighlight(code) {
@@ -759,10 +759,11 @@ twitter meta generator, facebook og generator, linkedin meta tags, meta tag crea
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/(&lt;!--.*?--&gt;)/g, '<span class="comment">$1</span>')
-                .replace(/(&lt;\/?[\w-]+)/g, '<span class="tag">$1</span>')
-                .replace(/(\w+)=/g, '<span class="attr">$1</span>=')
-                .replace(/"([^"]*)"/g, '"<span class="value">$1</span>"');
+                // One pass, so the markup added for one match is never matched again.
+                .replace(/(&lt;!--.*?--&gt;)|(&lt;\/?[\w-]+)|([\w-]+)="([^"]*)"/g, (m, comment, tag, attr, value) =>
+                    comment ? `<span class="comment">${comment}</span>`
+                        : tag ? `<span class="tag">${tag}</span>`
+                            : `<span class="attr">${attr}</span>="<span class="value">${value}</span>"`);
         }
 
         // Copy to clipboard

@@ -2918,3 +2918,27 @@ body:not(.sidebar-collapsed) .footer {
     font-size: 1.1rem;
   }
 }
+/* Written guide below a tool (src/content/guides/*.md) */
+.tool-guide{margin-top:2rem;padding:2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-secondary);line-height:1.75}
+.tool-guide h2{margin:2rem 0 .75rem;font-size:1.35rem;font-weight:700;color:var(--color-text);scroll-margin-top:5rem}
+.tool-guide h2:first-child{margin-top:0}
+.tool-guide h3{margin:1.5rem 0 .5rem;font-size:1.1rem;font-weight:600;color:var(--color-text)}
+.tool-guide p,.tool-guide ul,.tool-guide ol,.tool-guide table,.tool-guide pre{margin:0 0 1rem}
+.tool-guide ul,.tool-guide ol{padding-left:1.5rem;list-style:revert}
+.tool-guide a{color:var(--color-primary)}
+.tool-guide code{font-family:var(--font-family-mono);font-size:.9em;padding:.1em .35em;background:var(--color-surface-alt);border-radius:var(--radius-sm);overflow-wrap:anywhere}
+.tool-guide pre{padding:1rem;overflow-x:auto;background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.tool-guide pre code{padding:0;background:none;overflow-wrap:normal}
+.tool-guide table{display:block;overflow-x:auto;border-collapse:collapse}
+.tool-guide th,.tool-guide td{padding:.5rem .75rem;border:1px solid var(--color-border);text-align:left}
+@media (max-width:768px){.tool-guide{padding:1.25rem}}
+
+/* Phones and tablets: the sidebar covers the page instead of pushing it, so content keeps its full width */
+@media (max-width:1024px){
+body:not(.sidebar-collapsed) .main-container{margin-left:0;max-width:100%;width:100%}
+}
+@media (max-width:768px){
+.main-container table{display:block;max-width:100%;overflow-x:auto}
+.main-container pre{max-width:100%;overflow-x:auto}
+.main-container :not(pre)>code{overflow-wrap:anywhere}
+}

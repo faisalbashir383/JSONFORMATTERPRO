@@ -79,22 +79,27 @@ document.addEventListener('DOMContentLoaded', function () {
             statusIcon.textContent = '⚠️';
             statusText.textContent = 'Certificate Expired';
             daysRemaining.textContent = `Expired ${Math.abs(data.daysRemaining)} day(s) ago`;
+        } else if (data.daysRemaining === undefined) {
+            // Trusted, but the certificate's details couldn't be loaded.
+            statusHeader.className = 'status-header valid';
+            statusIcon.textContent = '🔒';
+            statusText.textContent = 'Valid Certificate';
+            daysRemaining.textContent = data.error || '';
         } else if (data.daysRemaining <= 30) {
             statusHeader.className = 'status-header warning';
             statusIcon.textContent = '⚠️';
             statusText.textContent = 'Certificate Expiring Soon';
-            daysRemaining.textContent = `Expires in <strong>${data.daysRemaining}</strong> day(s)`;
+            daysRemaining.textContent = `Expires in ${data.daysRemaining} day(s)`;
         } else {
             statusHeader.className = 'status-header valid';
             statusIcon.textContent = '🔒';
             statusText.textContent = 'Valid Certificate';
-            daysRemaining.textContent = `Expires in <strong>${data.daysRemaining}</strong> day(s)`;
+            daysRemaining.textContent = `Expires in ${data.daysRemaining} day(s)`;
         }
 
         // Update details
         if (data.subject) {
             document.getElementById('commonName').textContent = data.subject.commonName || '-';
-            document.getElementById('organization').textContent = data.subject.organization || '-';
         }
 
         if (data.issuer) {
@@ -118,8 +123,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 year: 'numeric', month: 'long', day: 'numeric'
             });
         }
-
-        document.getElementById('serialNumber').textContent = data.serialNumber || '-';
 
         // Subject Alternative Names
         const sanList = document.getElementById('sanList');

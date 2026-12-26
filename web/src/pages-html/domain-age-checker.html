@@ -975,10 +975,9 @@
 
     <h2>Where This Domain Age Data Comes From</h2>
     <p>
-        All data displayed by our domain age checker comes directly from official WHOIS records maintained by domain
-        registrars and ICANN-accredited organizations. WHOIS is a publicly accessible database that stores domain
-        registration information. We query these authoritative sources in real-time to ensure you receive accurate,
-        up-to-date information for any domain you check.
+        The data comes straight from the registry that runs each domain ending, over RDAP. RDAP is the modern
+        replacement for WHOIS: it holds the same registration records but returns them as structured JSON. Results are
+        kept for up to 24 hours, so a change made today may not show until tomorrow.
     </p>
 </div>
 
@@ -1020,15 +1019,15 @@
         <div class="slider-track" id="domainsSlider">
             <!-- Static fallback for Googlebot (replaced by JS when data loads) -->
             <noscript>
-                <a href="/domain-age/google.com/" class="domain-card">
+                <a href="/domain-age/?domain=google.com" class="domain-card">
                     <div class="domain-name">google.com</div>
                     <div class="domain-age">Check age</div>
                 </a>
-                <a href="/domain-age/facebook.com/" class="domain-card">
+                <a href="/domain-age/?domain=facebook.com" class="domain-card">
                     <div class="domain-name">facebook.com</div>
                     <div class="domain-age">Check age</div>
                 </a>
-                <a href="/domain-age/youtube.com/" class="domain-card">
+                <a href="/domain-age/?domain=youtube.com" class="domain-card">
                     <div class="domain-name">youtube.com</div>
                     <div class="domain-age">Check age</div>
                 </a>
@@ -1163,7 +1162,7 @@
                             ageText = `${d.age.years}y ${d.age.months}m`;
                         }
                         return `
-                        <a href="/domain-age/${d.domain}/" class="domain-card">
+                        <a href="/domain-age/?domain=${encodeURIComponent(d.domain)}" class="domain-card">
                             <div class="domain-name">${d.domain}</div>
                             <div class="domain-age">${ageText}</div>
                             <div class="domain-visitors">👁️ ${d.uniqueVisitors || d.visitCount} views</div>
@@ -1183,29 +1182,6 @@
         slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
 </script>
-
-<!-- Related Tools Section -->
-<div class="info-section">
-    <h2>Related Domain Tools</h2>
-    <p>
-        Explore our other domain and WHOIS tools for comprehensive website analysis:
-    </p>
-    <ul style="list-style: none; margin-left: 0; padding: 0;">
-        <li style="margin-bottom: 0.75rem;">
-            <a href="/whois-lookup/" style="color: var(--color-primary); text-decoration: none; font-weight: 500;">🔍
-                WHOIS Lookup</a> – Get detailed domain ownership and registrar information.
-        </li>
-        <li style="margin-bottom: 0.75rem;">
-            <a href="/domain-expiry-checker/"
-                style="color: var(--color-primary); text-decoration: none; font-weight: 500;">📅 Domain Expiry
-                Checker</a> – Track when domains expire and find expiring domains to acquire.
-        </li>
-        <li style="margin-bottom: 0.75rem;">
-            <a href="/whois-api/" style="color: var(--color-primary); text-decoration: none; font-weight: 500;">⚙️ WHOIS
-                API</a> – For developers: access WHOIS data programmatically via our API.
-        </li>
-    </ul>
-</div>
 
 <!-- FAQ Section -->
 <div class="faq-section">
@@ -1420,6 +1396,13 @@
                 month: 'short',
                 year: 'numeric'
             });
+        }
+
+        // Links such as /domain-age/?domain=example.com run the lookup straight away.
+        const linkedDomain = new URLSearchParams(location.search).get('domain');
+        if (linkedDomain) {
+            domainInput.value = linkedDomain;
+            checkDomainAge();
         }
 
         async function checkDomainAge() {

@@ -7,6 +7,8 @@
 // A page block may contain <!--@super-->, which is replaced by the layout's default
 // (Django's {{ block.super }}). Blocks the page does not define keep the default.
 
+import { marked } from 'marked';
+
 const BLOCK = /<!--@block:(\w+)-->([\s\S]*?)<!--@end:\1-->/g;
 
 export type Blocks = Record<string, string>;
@@ -32,6 +34,13 @@ export function withSeoDefaults(blocks: Blocks, path: string): Blocks {
   for (const k of ['og_description', 'twitter_description']) if (!text(k) && text('meta_description')) b[k] = text('meta_description');
   for (const k of ['og_title', 'twitter_title']) if (!text(k) && text('title')) b[k] = text('title');
   return b;
+}
+
+/** Adds the tool's Markdown guide (src/content/guides/<page>.md), if it has one, under its content. */
+export function withGuide(blocks: Blocks, markdown: string | undefined): Blocks {
+  if (!markdown) return blocks;
+  const html = marked.parse(markdown, { async: false }) as string;
+  return { ...blocks, content: `${blocks.content ?? ''}\n<section class="tool-guide">\n${html}</section>\n` };
 }
 
 export function renderPage(layout: string, blocks: Blocks): string {
